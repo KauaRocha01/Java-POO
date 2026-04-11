@@ -17,6 +17,7 @@ abstract class Veiculo {
     private double precoBase;
 
 
+    //Construtor
     public Veiculo(String marca, String modelo, int ano, String placa, double precoBase){
         this.marca = marca;
         this.modelo = modelo;
@@ -33,27 +34,19 @@ abstract class Veiculo {
     // MODIFICADORES VIA GETTERS E SETTERS
     //O SETTER DE PREOCOBRASE TEM VALIDACAO: NAO ACEITA VALORES NEGATIVOS
 
-    public String getMarca (){
+    public String setAno (int ano){ this.ano = ano;
         return marca;
     }
 
-    public String getModelo(){
-        return modelo;
-    }
-
-    public String getPlaca(){
-        return placa;
-    }
+    public String getModelo(){return modelo;}
 
 
-    public int getAno(){
-        return ano;
-    }
+    public String getPlaca(){ return placa; }
+
+    public int getAno(){ return ano; }
 
 
-    public double getPrecoBase() {
-        return precoBase;
-    }
+    public double getPrecoBase() { return precoBase;}
 
 
     public void setPrecoBase(double precoBase) {
@@ -65,10 +58,13 @@ abstract class Veiculo {
         this.precoBase = precoBase;
     }
 
-    public String toString() {
-        return marca + " " + modelo + " (" + ano +")";
+    public String exibirDados() {
+        return marca + " " + modelo + " (" + ano + ")" + " " + placa + " " + precoBase;
     }
+
+
 }
+
 
 // pilar 3 - heranca
 // carro e moto herdamt tudo de veiculo mas cada um adiciona
@@ -77,16 +73,4 @@ abstract class Veiculo {
 //carro -> qtdPortas (atributo)
 // metodo calcularDiaria -> se qtdPortas >= 4 acrescimo de 20%
 
-abstract class Carro extends Veiculo{
-    private int quantidadePortas;
-
-    public Carro(String marca, String modelo, int ano, String placa, double precoBase, int quantidadePortas){
-        super(marca, modelo, ano, placa, precoBase);
-        this.quantidadePortas = quantidadePortas;
-
-    }
-
-
-
-}
 
