@@ -1,27 +1,32 @@
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
 
-        Carro carro1 = new Carro("Porshe", "Cayanne", 2027, "hhh-8888", 2350, 2);
-        moto moto1 = new moto("bmw", "r 1200 gs", 2022, "777-999",
-                190, 1750);
+        //Carro carro1 = new Carro("Porsche", "cayenne", 2027, "hhh-8888", 2350, 4);
+        //Moto moto1 = new Moto("Kawasaki", "ninja 650", 2025, "zzz-9999", 500, 100);
 
-       carro1.setAno(2027);
 
-        System.out.println(carro1.exibirDados());
-        System.out.println(moto1.exibirDados());
-
+        //System.out.println(carro1.exibirDados());
+        //System.out.println(moto1.exibirDados());
 
         Locadora locadora = new Locadora();
 
-        locadora.adicionarVeiculo(new Carro ("Porshe", "Cayanee", 2025, "hhh-888", 2350, 2));
-        locadora.adicionarVeiculo(new moto("Suzuki", "Hayabusa", 2005, "jjj-1111", 190, 1000));
-        locadora.adicionarVeiculo(carro1);
-        locadora.adicionarVeiculo(moto1);
+        locadora.adicionarVeiculo(new Carro("Porsche", "cayenne", 2027, "hhh-8888", 2350, 2));
+        locadora.adicionarVeiculo(new moto("Kawasaki", "ninja 650", 2025, "zzz-9999", 500, 400));
 
         locadora.listarVeiculo();
 
+        int tamanho = locadora.getFrota().size();
 
+        Scanner sc = new Scanner(System.in);
 
+        System.out.println("Escolha o veiculo (1 a " + tamanho + "): ");
+        int veiculoSelecionado = sc.nextInt();
 
+        System.out.println("Quantos dias voce deseja ficar com o veiculo ?");
+        int dias = sc.nextInt();
+
+        locadora.alugueVeiculo(dias, veiculoSelecionado);
     }
 }

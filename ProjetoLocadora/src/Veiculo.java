@@ -1,12 +1,13 @@
-// SISTEMA DE VEICULOS - 4 pilares da POO e java
-// Uma locadora de veiculos precisa calcular o valor da diaria
- // de diferentes tipos de veiculos (Carro e Moto).
-// Cada tipo tem sei proprio calculo
+// SISTEMA DE VEÍCULOS - 4 pilares da POO em Java
+// Uma locadora de veículos precisa calcular o valor da diária
+// de diferentes tipos de veículos (Carro e Moto).
+// Cada tipo tem seu próprio cálculo.
 
-//PIlAR 1 - ABSTRACAO
-//MODELAR APENAS O QUE IMPORTA: marca, modelo, ano, placa, preco base.
-//METODO calcularDiaria()
-//abstrato pois cada veiculo tera sua propria diaria (calculo)
+
+//PILAR 1 - ABSTRAÇÃO
+//MODELAR APENAS O QUE IMPORTA: marca, modelo, ano, placa, preço base.
+//MÉTODO calcularDiaria()
+// abstrato pois cada veículo terá sua prória diária (calculo)
 abstract class Veiculo {
 
     //Atributos protegidos -> Encapsulamentos
@@ -16,9 +17,8 @@ abstract class Veiculo {
     private String placa;
     private double precoBase;
 
-
-    //Construtor
-    public Veiculo(String marca, String modelo, int ano, String placa, double precoBase){
+    //Construtor da classe
+    public Veiculo(String marca, String modelo, int ano, String placa, double precoBase) {
         this.marca = marca;
         this.modelo = modelo;
         this.ano = ano;
@@ -26,32 +26,36 @@ abstract class Veiculo {
         this.precoBase = precoBase;
     }
 
-
     /// metodo abstrato - CADA SUBTIPO DEFINE O CALCULO
     public abstract double calcularDiaria();
 
     //PILAR 2 - ENCAPSULAMENTO
     // MODIFICADORES VIA GETTERS E SETTERS
-    //O SETTER DE PREOCOBRASE TEM VALIDACAO: NAO ACEITA VALORES NEGATIVOS
+    //O SETTER DE PRECOBASE TEM VALIDAÇÃO: NÃO ACEITA VALORES NEGATIVOS
 
-    public String setAno (int ano){ this.ano = ano;
+    public String getMarca () {
         return marca;
     }
 
-    public String getModelo(){return modelo;}
+    public String getModelo() {
+        return modelo;
+    }
 
+    public String getPlaca() {
+        return placa;
+    }
 
-    public String getPlaca(){ return placa; }
+    public int getAno() {
+        return ano;
+    }
 
-    public int getAno(){ return ano; }
+    public double getPrecoBase() {
+        return precoBase;
+    }
 
-
-    public double getPrecoBase() { return precoBase;}
-
-
-    public void setPrecoBase(double precoBase) {
-        if (precoBase < 0){
-            System.out.println("Erro:preco nao pode ser negativo");
+    public void setPrecoBase(double precoBase){
+        if(precoBase < 0){
+            System.out.println("Erro: preço não pode ser negativo");
             return;
         }
 
@@ -59,18 +63,6 @@ abstract class Veiculo {
     }
 
     public String exibirDados() {
-        return marca + " " + modelo + " (" + ano + ")" + " " + placa + " " + precoBase;
+        return marca + " " + modelo + " (" + ano + ")" + " " + placa;
     }
-
-
 }
-
-
-// pilar 3 - heranca
-// carro e moto herdamt tudo de veiculo mas cada um adiciona
-// seus proprios atributos e implementa calcularDiaria() do seu jeito.
-
-//carro -> qtdPortas (atributo)
-// metodo calcularDiaria -> se qtdPortas >= 4 acrescimo de 20%
-
-

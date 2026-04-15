@@ -1,28 +1,28 @@
+
 public class moto extends Veiculo {
-    //um novo atributo cilindrada
-    //se cilindrada > 300 : acrescimo de 15%
+    //um novo atributo cílindrada
+    //se a cílindrada > 300 acrescimo de 30%
 
     private int cilindrada;
 
-    public moto(String marca, String modelo, int ano, String placa, double precoBase, int cilindrada){
-        super(marca, modelo, ano, placa, precoBase);
+    //construtor
+    public moto (String marca, String modelo, int ano, String placa, double precobase, int cilindrada) {
+        super(marca, modelo, ano, placa, precobase);
         this.cilindrada = cilindrada;
-    }
-
-    public int getCilindrada() {
-        return cilindrada;
     }
 
     @Override
     public double calcularDiaria() {
-        if (getCilindrada() > 300) {
+        //moto > 300 cilindrada acrescimo de 20%
+
+        if (cilindrada > 300){
             return getPrecoBase() * 1.15;
         }
-
         return getPrecoBase();
+    }
 
-}
+    @Override
     public String exibirDados() {
         return super.exibirDados() + " " + cilindrada;
     }
-   }
+}
